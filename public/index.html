@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru" data-demo="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>После встречи — резюме и задачи</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <div>
+        <h1>После встречи<span>.</span></h1>
+        <p>Вставьте расшифровку и получите главное: о чём договорились и кто что делает.</p>
+      </div>
+      <p class="demo-label" id="demo-label" hidden>Репетиция · готовый пример без API</p>
+    </header>
+
+    <div class="workspace">
+      <form class="editor" id="transcript-form" novalidate>
+        <div class="panel-top">
+          <label for="transcript">Текст встречи</label>
+          <button type="button" class="link-button" id="example">Вставить пример</button>
+        </div>
+        <textarea id="transcript" name="transcript" placeholder="Например, вставьте сюда текст из записи созвона…" aria-describedby="counter input-message" spellcheck="false"></textarea>
+        <div class="panel-bottom">
+          <button class="primary" type="submit" id="submit">Составить резюме</button>
+          <span class="counter" id="counter"></span>
+        </div>
+        <p class="message" id="input-message" role="alert" hidden></p>
+      </form>
+
+      <section class="results" aria-labelledby="results-title" id="results-panel">
+        <div class="panel-top">
+          <h2 id="results-title">Итоги встречи</h2>
+          <button type="button" class="link-button" id="copy" hidden>Копировать</button>
+        </div>
+        <div class="result-status" id="status" role="status">Здесь появятся резюме и список задач.</div>
+        <div class="result-body" id="result" hidden>
+          <h3>Краткое резюме</h3>
+          <p id="summary"></p>
+          <div class="task-section">
+            <h3>Задачи</h3>
+            <p id="no-tasks" hidden>На встрече задачи не обсуждали.</p>
+            <ul id="tasks" class="tasks"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="privacy" id="privacy">При обработке текст передаётся модели OpenAI. Для демонстрации используйте вымышленную встречу.</p>
+  </main>
+</body>
+</html>
