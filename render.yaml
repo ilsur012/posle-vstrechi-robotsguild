@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: robotsguild-meeting-summary
+    runtime: node
+    plan: free
+    buildCommand: node --test
+    startCommand: node server.mjs
+    healthCheckPath: /
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_VERSION
+        value: "24.24.0"
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: MODEL_PROVIDER
+        value: tokenharbor
+      - key: TOKENHARBOR_MODEL
+        value: "deepseek-v4.1-flash:free"
+      - key: TOKENHARBOR_API_KEY
+        sync: false
+
